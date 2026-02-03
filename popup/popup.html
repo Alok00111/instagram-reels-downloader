@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reel Downloader</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
+        </svg>
+        <h1>Reel Scheduler</h1>
+      </div>
+      <div class="status-badge" id="status-badge">
+        <span class="status-dot"></span>
+        <span class="status-text">Idle</span>
+      </div>
+    </header>
+
+    <!-- Tab Navigation -->
+    <nav class="tabs">
+      <button class="tab active" data-tab="links">
+        Links
+        <span class="badge" id="links-count">0</span>
+      </button>
+      <button class="tab" data-tab="downloaded">
+        Downloaded
+        <span class="badge" id="downloaded-count">0</span>
+      </button>
+      <button class="tab" data-tab="schedule">
+        Schedule
+        <span class="badge" id="schedule-count">0</span>
+      </button>
+    </nav>
+
+    <!-- Panel 1: Saved Links -->
+    <section class="panel active" id="links-panel">
+      <div class="panel-header">
+        <h2>Saved Reel Links</h2>
+        <p class="subtitle">Start server first: cd server && npm start</p>
+      </div>
+
+      <div class="action-bar">
+        <button class="btn-primary" id="download-all-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
+          </svg>
+          Download All
+        </button>
+        <button class="btn-secondary" id="clear-links-btn">Clear</button>
+      </div>
+
+      <div class="list" id="links-list">
+        <div class="empty-state">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z" />
+          </svg>
+          <p>No links saved</p>
+          <span>Visit Instagram and click the save button on reels</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 2: Downloaded Videos -->
+    <section class="panel" id="downloaded-panel">
+      <div class="panel-header">
+        <h2>Downloaded Videos</h2>
+        <p class="subtitle">Approve to add to schedule queue</p>
+      </div>
+
+      <div class="list" id="downloaded-list">
+        <div class="empty-state">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z" />
+          </svg>
+          <p>No videos downloaded</p>
+          <span>Download links from the first tab</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 3: Schedule to Twitter -->
+    <section class="panel" id="schedule-panel">
+      <div class="panel-header">
+        <h2>Twitter Schedule</h2>
+        <p class="subtitle">Videos will post with 1-hour gaps</p>
+      </div>
+
+      <div class="scheduler-controls">
+        <div class="scheduler-info">
+          <div class="next-post">
+            <span class="label">Next post in:</span>
+            <span class="time" id="next-post-time">--:--</span>
+          </div>
+        </div>
+        <button class="btn-schedule" id="toggle-scheduling">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          Start
+        </button>
+      </div>
+
+      <div class="list" id="schedule-list">
+        <div class="empty-state">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z" />
+          </svg>
+          <p>No scheduled posts</p>
+          <span>Approve videos from the Downloaded tab</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span>Videos save to: Downloads folder</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
